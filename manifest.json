@@ -1,0 +1,12 @@
+{
+  "display_name": "朱雀·剧情中枢",
+  "loading_order": 140,
+  "requires": [],
+  "optional": [],
+  "js": "index.js",
+  "css": "style.css",
+  "generate_interceptor": "zhuqueHubV01Intercept",
+  "author": "朱雀",
+  "version": "0.2.0",
+  "auto_update": false
+}
