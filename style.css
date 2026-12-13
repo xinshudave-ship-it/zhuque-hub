@@ -1,0 +1,104 @@
+/* 朱雀 V01 · 丹砂与绢。仅在此扩展的入口和原生对话框内使用。 */
+#zqv1-open { width:100%; min-height:36px; margin:6px 0; }
+#zqv1-launch {
+  position:fixed; right:max(10px,env(safe-area-inset-right)); top:max(54px,min(74dvh,calc(100dvh - 164px - env(safe-area-inset-bottom)))); bottom:auto; z-index:1200;
+  display:grid;place-items:center;width:46px;height:46px;min-width:0;min-height:0;padding:0;margin:0;
+  color:#ffe6b0;background:linear-gradient(135deg,#b53b31,#5d1a26);border:1px solid #f4ce8b;
+  border-radius:50%;box-shadow:0 3px 12px #30192052,inset 0 0 0 3px #68192085;
+  cursor:pointer;touch-action:manipulation;
+}
+#zqv1-launch[hidden], #zqv1 [hidden] {display:none!important}
+#zqv1 {
+  --ink:#382622;--red:#912f2d;--edge:#e2d5c3;--ash:#766258;--paper:#faf5eb;--z-vh:100dvh;
+  color-scheme:light;box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:0;width:min(568px,96vw);
+  height:min(835px,calc(var(--z-vh) - 30px));max-height:var(--z-vh);max-width:100vw;
+  overflow:hidden;background:var(--paper);border:1px solid #d9bd93;border-radius:23px;
+  color:var(--ink);box-shadow:0 30px 100px #200c1959;outline:0;text-align:left;word-break:normal;
+  font:400 15px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+#zqv1:not([open]){display:none}
+#zqv1::backdrop{background:rgba(26,15,18,.51);backdrop-filter:blur(3px)}
+#zqv1 * {box-sizing:border-box;min-width:0;overflow-wrap:anywhere;letter-spacing:normal;text-shadow:none;max-width:100%}
+#zqv1 .z-frame{display:flex;flex-direction:column;height:100%;padding-top:env(safe-area-inset-top)}
+#zqv1 header,#zqv1 .z-row,#zqv1 .z-actions,#zqv1 .z-search,#zqv1 .z-toggle{display:flex;align-items:center;gap:8px}
+#zqv1 header{flex:none;min-height:60px;padding:6px 15px;border-bottom:1px solid var(--edge);background:#fffaf1}
+#zqv1 .z-mark{display:flex;align-items:center;color:var(--red)}
+#zqv1 header strong{color:var(--red);font:700 21px/1.3 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:.08em}
+#zqv1 header strong span{font-size:16px;color:var(--ink);letter-spacing:.04em}
+#zqv1 header small{font-size:11px;margin-right:auto;color:#987553;letter-spacing:.1em}
+#zqv1 main{flex:1;min-height:0;padding:17px 20px 24px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#cbb8a3 transparent}
+#zqv1 header button,#zqv1 nav button{background:none;border:none;color:var(--ash);box-shadow:none;padding:6px;min-width:38px}
+#zqv1 button {font:500 14px/1.4 system-ui,sans-serif;display:inline-flex;justify-content:center;align-items:center;gap:6px;
+  margin:0;padding:8px 13px;width:auto;min-height:40px;max-width:100%;border:1px solid #d9c7af;border-radius:12px;background:#fffbf4;
+  color:#653d2c;cursor:pointer;touch-action:manipulation;box-shadow:none;text-shadow:none;transition:filter .12s;}
+#zqv1 svg{flex-shrink:0}
+#zqv1 button:hover{filter:brightness(.96)}
+#zqv1 button:active{filter:brightness(.9)}
+#zqv1 button:focus-visible,#zqv1 summary:focus-visible,#zqv1-launch:focus-visible{outline:2px solid #cf875f;outline-offset:1px}
+#zqv1 button.z-primary{color:#fff9ef;background:var(--red);border-color:#852727;font-weight:600}
+#zqv1 button.z-quiet,#zqv1 button.z-danger{color:var(--red);background:none;border:0;padding-inline:6px}
+#zqv1 button.z-selected{background:#f0dcce;color:#862c2a;border-color:#e7c4ad}
+#zqv1 button.z-wide{width:100%;margin:0 auto 18px}
+#zqv1 .z-banner{position:relative;overflow:hidden;background:#8d3439;border-radius:18px;min-height:136px;isolation:isolate;color:#ffefd1}
+#zqv1 .z-land{width:100%;height:100%;position:absolute;inset:0;z-index:-1}
+#zqv1 .z-over{padding:18px 20px;background:linear-gradient(90deg,#461a27aa,transparent);max-width:78%;min-height:136px}
+#zqv1 .z-over span{font-size:12px;font-weight:500;letter-spacing:.1em}
+#zqv1 .z-over small{font-size:13px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:#ffe5b8}
+#zqv1 h2,#zqv1 h3,#zqv1 b {margin:0;padding:0;border:none;color:inherit}
+#zqv1 h2{font:600 26px/1.5 "Songti SC",serif;color:#fff9ed;letter-spacing:.04em;margin:6px 0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#zqv1 h3{font:650 17px/1.5 system-ui,sans-serif;letter-spacing:.03em}
+#zqv1 .z-row{justify-content:space-between;margin:12px 0 9px}
+#zqv1 .z-row:first-child{margin-top:0}
+#zqv1 .z-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:8px 0}
+#zqv1 .z-stats button{background:none;border:0;min-height:57px;color:var(--ash);font-size:13px;gap:9px}
+#zqv1 .z-stats b{font:600 24px/1.25 Georgia,serif;color:var(--red)}
+#zqv1 section,#zqv1 article,#zqv1 .z-empty,#zqv1 .z-link{display:block;padding:15px 17px;margin:0 0 13px;border:1px solid var(--edge);background:#fffdf7;border-radius:16px;box-shadow:0 3px 9px #53200804}
+#zqv1 .z-link{display:flex;width:100%;gap:12px;justify-content:flex-start;text-align:left}
+#zqv1 .z-link span:nth-child(2){flex:1}
+#zqv1 .z-actions{flex-wrap:wrap;gap:6px;margin:10px 0 0}
+#zqv1 main>.z-actions{margin:0 0 14px}
+#zqv1 .z-badge{display:inline-block;border-radius:6px;padding:3px 8px;background:#f4e4d5;color:#8e3d2b;white-space:nowrap;flex-shrink:0;font:500 12px/1.5 system-ui,sans-serif}
+#zqv1 .z-desc,#zqv1 small{color:var(--ash);font-size:13px;line-height:1.65}
+#zqv1 .z-desc{margin:5px 0}
+#zqv1 .z-empty{padding:19px 16px;text-align:center;background:linear-gradient(160deg,#fffaf3,#f7ecdd);border:1px dashed #d4bda0}
+#zqv1 .z-empty b{font-weight:600;color:#724a38}
+#zqv1 .z-text{white-space:pre-wrap;font-size:15px;line-height:1.75;margin:6px 0;user-select:text}
+#zqv1 article{margin-right:8%;border-top-left-radius:5px}
+#zqv1 article.z-user{background:#f3e2ce;border-radius:16px 5px 16px 16px;margin:0 0 14px 8%}
+#zqv1 article b{font-size:14px;color:var(--red);margin-right:10px}
+#zqv1 .z-compose{background:var(--paper);padding-top:6px}
+#zqv1 .z-compose .z-actions{justify-content:space-between}
+#zqv1 .z-diff{padding:10px 0;border-top:1px solid var(--edge);font-size:14px}
+#zqv1 .z-diff b{margin-right:6px}
+#zqv1 details{margin:8px 0}
+#zqv1 summary{font-size:14px;color:var(--red);cursor:pointer;list-style:revert;padding:8px 0;min-height:38px}
+#zqv1 details .z-text{background:#f6f0e5;font-size:14px;padding:12px;border-radius:10px}
+#zqv1 label{display:block;font:500 14px/1.55 system-ui,sans-serif;color:#563a32;margin-bottom:12px}
+#zqv1 :is(select,textarea,input:not([type=checkbox])){display:block;border:1px solid #d7c8b9;box-shadow:none;
+  background:#fffdf9;color:var(--ink);padding:9px 11px;border-radius:10px;height:auto;width:100%;font:400 16px/1.55 system-ui,sans-serif;min-height:42px;margin:6px 0 0;user-select:text}
+#zqv1 textarea{resize:vertical;max-height:42dvh;white-space:pre-wrap;field-sizing:fixed}
+#zqv1 .z-toggle{gap:12px;min-height:36px;cursor:pointer}
+#zqv1 input[type=checkbox]{margin:0;appearance:auto;opacity:1;accent-color:var(--red);width:19px;height:19px;flex:0 0 19px}
+#zqv1 input::placeholder,#zqv1 textarea::placeholder{color:#948075}
+#zqv1 :is(select,textarea,input):focus{outline:2px solid #bd775e;outline-offset:0}
+#zqv1 .z-search{margin:10px 0}
+#zqv1 .z-search input{flex:1;margin:0!important}
+#zqv1 .z-strip{flex:none;padding:6px 14px;font-size:12px;text-align:center;color:#75523f;background:#f4ebdd;border-top:1px solid var(--edge);max-height:70px;overflow:auto}
+#zqv1 nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--edge);padding:5px 8px calc(5px + env(safe-area-inset-bottom));background:#fffcf6;flex:none}
+#zqv1 nav button{flex-direction:column;line-height:1.2;gap:5px;font-size:12px;min-height:54px}
+#zqv1 nav button[aria-pressed=true]{color:var(--red);background:#f4e7d9;font-weight:bold}
+@media(max-width:600px){
+ #zqv1{width:100vw;height:var(--z-vh);border:0;border-radius:0}
+ #zqv1 header{padding:4px 11px;min-height:52px;gap:5px}
+ #zqv1 main{padding:13px 14px 20px}
+ #zqv1 section{padding:13px 14px}
+ #zqv1 .z-over{padding:15px 16px;background:linear-gradient(90deg,#461a2799,transparent);max-width:69%}
+ #zqv1 .z-actions button{font-size:13px;padding:8px 10px}
+ #zqv1 .z-actions button.z-quiet{padding-inline:5px}
+ #zqv1 .z-mark svg{width:30px}
+}
+@media(max-height:480px){
+ #zqv1 header{min-height:38px;padding-block:0}
+ #zqv1 nav button{min-height:34px;flex-direction:row}
+ #zqv1 nav svg{display:none}
+}
